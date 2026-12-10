@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "mods": [
+    { "id": "paragon", "name": "Paragon", "description": "An account-wide Paragon ledger: completed maps, pinnacle bosses and uber bosses earn Paragon levels whose points buy permanent Core, Offense, Defense and Utility bonuses, with a gold respec. Alt+P opens the panel (LECE); /paragon does everything in chat without it.", "author": "Pyrolyzed", "version": "1.0.0", "compatibleClientVersions": ["0.7.3-beta"], "kind": "feature", "type": "script", "path": "mods/paragon", "depends": ["Game"], "leagues": "all", "settings": true }
+  ]
+}

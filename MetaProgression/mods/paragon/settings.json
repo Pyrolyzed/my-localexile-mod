@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "settings": {
+    "scope": {
+      "type": "choice",
+      "default": "account",
+      "options": [
+        { "value": "account", "label": "Account: one Paragon for every league" },
+        { "value": "league", "label": "League: a separate Paragon per league" }
+      ],
+      "label": "Paragon shared across",
+      "description": "Account: every character of the account, in every league, shares one Paragon level and ledger. League: each league (Standard, Hardcore, Ruthless, ...) keeps its own."
+    },
+    "mapBaseXp": {
+      "type": "number", "default": 20, "min": 0, "max": 100000,
+      "label": "Map completion XP",
+      "description": "Paragon XP for completing a map (killing its map boss), before the tier bonus."
+    },
+    "mapXpPerTier": {
+      "type": "number", "default": 3, "min": 0, "max": 100000,
+      "label": "Map XP per tier",
+      "description": "Extra Paragon XP per map tier: a tier 16 map gives map completion XP + 16 times this."
+    },
+    "bossXp": {
+      "type": "number", "default": 250, "min": 0, "max": 1000000,
+      "label": "Pinnacle boss XP",
+      "description": "Paragon XP for killing a pinnacle boss: the Shaper, the Elder, Uber Elder, Sirus, the Maven, the Searing Exarch, the Eater of Worlds, Venarius, Atziri and the three Incarnations."
+    },
+    "uberBossXp": {
+      "type": "number", "default": 750, "min": 0, "max": 1000000,
+      "label": "Uber boss XP",
+      "description": "Paragon XP for killing the uber version of a pinnacle boss (an area level 85 fight, Uber Atziri, the Incarnations' uber fights). It replaces the pinnacle boss XP for that kill."
+    },
+    "xpMultiplier": {
+      "type": "number", "default": 1, "min": 0, "max": 100, "format": "multiplier",
+      "label": "Paragon XP multiplier",
+      "description": "Multiplies every Paragon XP gain."
+    },
+    "levelBaseXp": {
+      "type": "number", "default": 50, "min": 1, "max": 1000000,
+      "label": "Level curve: base XP",
+      "description": "Paragon XP to go from level N to N+1 is this times (N+1) to the power of the curve exponent. Default: level 1 costs 50 XP, less than one tier 16 map (68 XP)."
+    },
+    "levelExponent": {
+      "type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.01,
+      "label": "Level curve: exponent",
+      "description": "How fast each level gets more expensive. 0: every level costs the same. 1: costs grow in a straight line. Above 1: they grow ever faster."
+    },
+    "pointsPerLevel": {
+      "type": "integer", "default": 1, "min": 1, "max": 100,
+      "label": "Points per level",
+      "description": "Paragon points each level grants."
+    },
+    "maxLevel": {
+      "type": "integer", "default": 0, "min": 0, "max": 100000,
+      "label": "Maximum Paragon level",
+      "description": "0: no cap. Paragon XP keeps counting past the cap, so raising it later grants the levels already earned."
+    },
+    "pointDistribution": {
+      "type": "choice",
+      "default": "rotating",
+      "options": [
+        { "value": "rotating", "label": "Rotating: levels give Core, Offense, Defense, Utility in turn" },
+        { "value": "pooled", "label": "Pooled: every point can go into any category" }
+      ],
+      "label": "Point distribution",
+      "description": "Rotating is Diablo III's ledger: level 1's point is a Core point, level 2's an Offense point, level 3's a Defense point, level 4's a Utility point, then Core again."
+    },
+    "respecBaseCost": {
+      "type": "integer", "default": 5000, "min": 0, "max": 100000000, "unit": "gold",
+      "label": "Respec base cost",
+      "description": "Gold a full respec costs, before the per-point cost. Paid from the current league's gold."
+    },
+    "respecCostPerPoint": {
+      "type": "integer", "default": 250, "min": 0, "max": 10000000, "unit": "gold",
+      "label": "Respec cost per point",
+      "description": "Extra gold per allocated point a full respec refunds."
+    },
+    "announceXp": {
+      "type": "bool", "default": true,
+      "label": "Announce Paragon XP in chat",
+      "description": "A chat line for every Paragon XP gain. Level-ups are always announced."
+    },
+    "core": {
+      "type": "group",
+      "label": "Core",
+      "description": "What one point buys in each Core bonus, and how many points it takes at most (0: no cap).",
+      "settings": {
+        "strength": { "type": "number", "default": 2, "min": 0, "max": 1000, "label": "Strength per point" },
+        "strengthMax": { "type": "integer", "default": 0, "min": 0, "max": 100000, "label": "Strength point cap", "advanced": true },
+        "dexterity": { "type": "number", "default": 2, "min": 0, "max": 1000, "label": "Dexterity per point" },
+        "dexterityMax": { "type": "integer", "default": 0, "min": 0, "max": 100000, "label": "Dexterity point cap", "advanced": true },
+        "intelligence": { "type": "number", "default": 2, "min": 0, "max": 1000, "label": "Intelligence per point" },
+        "intelligenceMax": { "type": "integer", "default": 0, "min": 0, "max": 100000, "label": "Intelligence point cap", "advanced": true },
+        "life": { "type": "number", "default": 5, "min": 0, "max": 10000, "label": "Maximum Life per point" },
+        "lifeMax": { "type": "integer", "default": 0, "min": 0, "max": 100000, "label": "Maximum Life point cap", "advanced": true },
+        "movementSpeed": { "type": "number", "default": 0.5, "min": 0, "max": 100, "unit": "%", "label": "Movement Speed per point" },
+        "movementSpeedMax": { "type": "integer", "default": 20, "min": 0, "max": 100000, "label": "Movement Speed point cap", "advanced": true }
+      }
+    },
+    "offense": {
+      "type": "group",
+      "label": "Offense",
+      "description": "What one point buys in each Offense bonus, and how many points it takes at most (0: no cap).",
+      "settings": {
+        "damage": { "type": "number", "default": 1, "min": 0, "max": 1000, "unit": "%", "label": "Increased Damage per point" },
+        "damageMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Increased Damage point cap", "advanced": true },
+        "attackAndCastSpeed": { "type": "number", "default": 0.2, "min": 0, "max": 100, "unit": "%", "label": "Attack and Cast Speed per point" },
+        "attackAndCastSpeedMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Attack and Cast Speed point cap", "advanced": true },
+        "criticalChance": { "type": "number", "default": 2, "min": 0, "max": 1000, "unit": "%", "label": "Increased Critical Strike Chance per point" },
+        "criticalChanceMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Critical Strike Chance point cap", "advanced": true },
+        "criticalMultiplier": { "type": "number", "default": 1, "min": 0, "max": 1000, "unit": "%", "label": "Critical Strike Multiplier per point" },
+        "criticalMultiplierMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Critical Strike Multiplier point cap", "advanced": true }
+      }
+    },
+    "defense": {
+      "type": "group",
+      "label": "Defense",
+      "description": "What one point buys in each Defense bonus, and how many points it takes at most (0: no cap).",
+      "settings": {
+        "lifePercent": { "type": "number", "default": 0.4, "min": 0, "max": 100, "unit": "%", "label": "Increased maximum Life per point" },
+        "lifePercentMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Increased maximum Life point cap", "advanced": true },
+        "defences": { "type": "number", "default": 1, "min": 0, "max": 1000, "unit": "%", "label": "Increased Armour, Evasion and Energy Shield per point" },
+        "defencesMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Armour, Evasion and Energy Shield point cap", "advanced": true },
+        "elementalResistances": { "type": "number", "default": 0.4, "min": 0, "max": 100, "unit": "%", "label": "All Elemental Resistances per point" },
+        "elementalResistancesMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "All Elemental Resistances point cap", "advanced": true },
+        "lifeRegeneration": { "type": "number", "default": 0.04, "min": 0, "max": 10, "step": 0.01, "unit": "%", "label": "Life Regeneration per point (% of Life per second)" },
+        "lifeRegenerationMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Life Regeneration point cap", "advanced": true }
+      }
+    },
+    "utility": {
+      "type": "group",
+      "label": "Utility",
+      "description": "What one point buys in each Utility bonus, and how many points it takes at most (0: no cap).",
+      "settings": {
+        "itemRarity": { "type": "number", "default": 1, "min": 0, "max": 1000, "unit": "%", "label": "Increased Item Rarity per point" },
+        "itemRarityMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Item Rarity point cap", "advanced": true },
+        "areaOfEffect": { "type": "number", "default": 0.4, "min": 0, "max": 100, "unit": "%", "label": "Increased Area of Effect per point" },
+        "areaOfEffectMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Area of Effect point cap", "advanced": true },
+        "flaskCharges": { "type": "number", "default": 1, "min": 0, "max": 1000, "unit": "%", "label": "Increased Flask Charges gained per point" },
+        "flaskChargesMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Flask Charges point cap", "advanced": true },
+        "cooldownRecovery": { "type": "number", "default": 0.4, "min": 0, "max": 100, "unit": "%", "label": "Increased Cooldown Recovery Rate per point" },
+        "cooldownRecoveryMax": { "type": "integer", "default": 50, "min": 0, "max": 100000, "label": "Cooldown Recovery point cap", "advanced": true }
+      }
+    }
+  }
+}

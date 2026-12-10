@@ -1,0 +1,38 @@
+{
+  "id": "paragon",
+  "name": "Paragon",
+  "description": "An account-wide Paragon ledger: completed maps, pinnacle bosses and uber bosses earn Paragon levels whose points buy permanent Core, Offense, Defense and Utility bonuses, with a gold respec and an in-game panel.",
+  "author": "Pyrolyzed",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.7.3-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "paragon.Client.dll",
+    "overlays": [],
+    "replaces": [],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [],
+    "serverHalf": {
+      "id": "paragon",
+      "minVersion": "1.0.0",
+      "supportsGracefulFallback": true,
+      "channelName": "paragon"
+    }
+  }
+}
