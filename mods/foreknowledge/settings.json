@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "settings": {
+    "dropWeight": {
+      "type": "number",
+      "default": 0.0011221329841278865,
+      "min": 0,
+      "max": 1,
+      "label": "Drop weight",
+      "description": "Foreknowledge's weight in the unique drop roll (0 to 1, absolute, as LocalExile's unique_weights). The default is the chase-unique (T1) weight Headhunter and Mageblood have. 0 stops it dropping."
+    },
+    "ruthlessDropWeight": {
+      "type": "number",
+      "default": 0.04703668811073172,
+      "min": 0,
+      "max": 1,
+      "label": "Ruthless drop weight",
+      "description": "The same weight in Ruthless leagues; the default is Headhunter's and Mageblood's Ruthless weight.",
+      "advanced": true
+    },
+    "minDropLevel": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "label": "Minimum area level",
+      "description": "The lowest area level it can drop in. 0: wherever a Lapis Amulet can drop.",
+      "advanced": true
+    }
+  }
+}

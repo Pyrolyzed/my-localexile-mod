@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "modId": "foreknowledge",
+  "allocateDeadStat": [
+    {
+      "key": "foreknowledge_ignore_level_requirements",
+      "preferredSlot": 2744,
+      "isPublic": true,
+      "isLocal": false,
+      "isWeaponLocal": false,
+      "semantics": 4,
+      "isScalable": false,
+      "description": {
+        "variants": [
+          {
+            "condition": "#",
+            "text": "Ignore all level requirements"
+          }
+        ]
+      }
+    }
+  ],
+  "tables": {
+    "Words": {
+      "append": [
+        {
+          "key": "foreknowledge_name",
+          "cloneFromRow": 1376,
+          "fields": {
+            "Text": "Foreknowledge",
+            "Text2": "Foreknowledge",
+            "HASH32": 1412995019,
+            "Inflection": ""
+          }
+        }
+      ]
+    },
+    "ItemVisualIdentity": {
+      "append": [
+        {
+          "key": "foreknowledge_visual",
+          "cloneFromId": "UniqueAmulet69",
+          "fields": {
+            "Id": "UniqueAmuletForeknowledge",
+            "DDSFile": "Art/2DItems/Amulets/MasterOfGems.dds",
+            "HASH16": 36632,
+            "Pickup_AchievementItemsKeys": [],
+            "Identify_AchievementItemsKeys": [],
+            "Corrupt_AchievementItemsKeys": [],
+            "KalandraAchievement": [],
+            "HeistAchievement": []
+          }
+        }
+      ]
+    },
+    "Mods": {
+      "append": [
+        {
+          "key": "foreknowledge_mod",
+          "cloneFromId": "LocalNoAttributeRequirementsUnique__1",
+          "fields": {
+            "Id": "ForeknowledgeIgnoreLevelRequirementsUnique__1",
+            "HASH16": 29038,
+            "Name": "",
+            "Level": 1,
+            "Domain": 1,
+            "GenerationType": 3,
+            "StatsKey1": "$ref:Stats:foreknowledge_ignore_level_requirements",
+            "Stat1Min": 1,
+            "Stat1Max": 1,
+            "IsUnscalable": true
+          }
+        }
+      ]
+    },
+    "FlavourText": {
+      "modify": [
+        {
+          "id": "TestUniqueRing1",
+          "fields": {
+            "Id": "UniqueAmuletForeknowledge",
+            "__col1": 36632,
+            "Text": "It remembers a future you have not yet lived,\r\nand lends you the strength of who you will become."
+          }
+        }
+      ]
+    }
+  }
+}

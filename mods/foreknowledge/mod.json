@@ -1,0 +1,51 @@
+{
+  "id": "foreknowledge",
+  "name": "Foreknowledge",
+  "description": "Adds Foreknowledge, a T1 unique Lapis Amulet in the general drop pool that lets its wearer ignore all level requirements.",
+  "author": "Pyrolyzed",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.7.3-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": true,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "payloadDir": "client-assets",
+    "overlays": [],
+    "replaces": [],
+    "datPatches": [
+      "patches/foreknowledge.datpatch.json"
+    ],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [
+      {
+        "table": "Words",
+        "entryId": "Foreknowledge",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "UniqueAmuletForeknowledge",
+        "mode": "append"
+      },
+      {
+        "table": "Mods",
+        "entryId": "ForeknowledgeIgnoreLevelRequirementsUnique__1",
+        "mode": "append"
+      }
+    ]
+  }
+}
