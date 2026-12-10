@@ -11,7 +11,7 @@ Mods for [LocalExile](https://github.com/LocalExile/LocalExile), laid out like
 
 - **From this repository:** in Waypoint's **Browse**, add `https://github.com/Pyrolyzed/my-localexile-mod` from the ⋮
   menu. A LocalExile *release* installs a mod from its GitHub release: the tag `<id>-v<version>` (for example
-  `foreknowledge-v1.0.0`) with the asset `<id>-<version>.zip` (`foreknowledge-1.0.0.zip`), holding what goes into
+  `foreknowledge-v1.0.1`) with the asset `<id>-<version>.zip` (`foreknowledge-1.0.1.zip`), holding what goes into
   `Mods/Binaries/<id>/`.
 - **From a folder:** **My Mods** → ⋮ → **Install from folder…**, and pick `mods/foreknowledge`.
 
@@ -27,7 +27,7 @@ $m = 'mods/foreknowledge'; $s = 'out/foreknowledge'
 Remove-Item -Recurse -Force $s -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $s | Out-Null
 Copy-Item "$m/mod.json", "$m/settings.json", "$m/Server/*.cs" $s; Copy-Item -Recurse "$m/client-assets" $s
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-$stage = (Resolve-Path $s).Path; $zip = Join-Path (Resolve-Path out).Path 'foreknowledge-1.0.0.zip'; Remove-Item $zip -ErrorAction SilentlyContinue
+$stage = (Resolve-Path $s).Path; $zip = Join-Path (Resolve-Path out).Path 'foreknowledge-1.0.1.zip'; Remove-Item $zip -ErrorAction SilentlyContinue
 $a = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
 Get-ChildItem $stage -Recurse -File | ForEach-Object { [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($a, $_.FullName, $_.FullName.Substring($stage.Length + 1).Replace('\', '/')) }
 $a.Dispose()

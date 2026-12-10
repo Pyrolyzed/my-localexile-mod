@@ -1,0 +1,6 @@
+include "Metadata/StatDescriptions/stat_descriptions.txt"
+
+description
+	1 old_do_not_use_life_leech_from_attack_damage_permyriad_vs_chilled_enemies
+	1
+		# "Ignore all level requirements"

@@ -68,6 +68,13 @@ Editable in Waypoint or in `data/mods/foreknowledge.json`:
   is the dead stock stat row 2744 (`allocateDeadStat`, with the stat description "Ignore all level requirements"), an
   `ItemVisualIdentity` row that copies Ashes of the Stars' icon under its own hash, and the unused test flavour text
   row `TestUniqueRing1` re-pointed at that icon (Waypoint cannot append `FlavourText` rows).
+- **Modifier text** (`client-assets/Metadata/...`): the stock `stat_descriptions.txt` already describes stat 2744 as
+  "0% of Attack Damage Leeched as Life against Chilled Enemies", and the game never reads the description file the
+  `allocateDeadStat` step generates. So the mod replaces `Metadata/Items/Equipment.it` (the stock file, with only its two
+  description list paths changed) to point at `Metadata/StatDescriptions/Mods/foreknowledge/stat_descriptions.txt` and
+  `.../advanced_mod_stat_descriptions.txt`. Each `include`s the stock file and redefines only stat 2744, the way GGG's
+  own `advanced_mod_stat_descriptions.txt` overrides `stat_descriptions.txt`. Another client mod that also replaces
+  `Equipment.it` would conflict with this one.
 - **Server** (`Server/Foreknowledge.cs`, a script mod): registers the same name, icon and modifier with LocalExile's
   catalogs, adds the unique with its drop weights (`UniqueCatalog.RegisterOverlay`), and wraps
   `Item.LevelRequirementOf`, which LocalExile documents as the place a mod waives level requirements.

@@ -1,6 +1,6 @@
 {
   "version": 1,
   "mods": [
-    { "id": "foreknowledge", "name": "Foreknowledge", "description": "Adds Foreknowledge, a T1 unique Lapis Amulet in the general drop pool that lets its wearer ignore all level requirements.", "author": "Pyrolyzed", "version": "1.0.0", "compatibleClientVersions": ["0.7.3-beta"], "kind": "feature", "type": "script", "path": "mods/foreknowledge", "depends": ["Game"], "leagues": "all", "settings": true }
+    { "id": "foreknowledge", "name": "Foreknowledge", "description": "Adds Foreknowledge, a T1 unique Lapis Amulet in the general drop pool that lets its wearer ignore all level requirements.", "author": "Pyrolyzed", "version": "1.0.1", "compatibleClientVersions": ["0.7.3-beta"], "kind": "feature", "type": "script", "path": "mods/foreknowledge", "depends": ["Game"], "leagues": "all", "settings": true }
   ]
 }

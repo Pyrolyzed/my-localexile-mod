@@ -3,7 +3,7 @@
   "name": "Foreknowledge",
   "description": "Adds Foreknowledge, a T1 unique Lapis Amulet in the general drop pool that lets its wearer ignore all level requirements.",
   "author": "Pyrolyzed",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibleClientVersions": [
     "0.7.3-beta"
   ],
@@ -21,8 +21,13 @@
       "3.29.3c"
     ],
     "payloadDir": "client-assets",
-    "overlays": [],
-    "replaces": [],
+    "overlays": [
+      "Metadata/StatDescriptions/Mods/foreknowledge/stat_descriptions.txt",
+      "Metadata/StatDescriptions/Mods/foreknowledge/advanced_mod_stat_descriptions.txt"
+    ],
+    "replaces": [
+      "Metadata/Items/Equipment.it"
+    ],
     "datPatches": [
       "patches/foreknowledge.datpatch.json"
     ],
